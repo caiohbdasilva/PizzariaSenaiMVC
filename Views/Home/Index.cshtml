@@ -1,0 +1,91 @@
+@model List<PizzariaSenaiMVC.Models.Pizza>
+@{
+    ViewData["Title"] = "Início";
+}
+
+<!-- Hero Section -->
+<section class="w-full relative bg-primary md:bg-[#e31818] h-[420px] md:h-[460px] overflow-hidden flex items-center justify-center md:justify-end">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-primary-container/80 z-10 md:hidden"></div>
+    <div class="absolute inset-0 md:inset-y-0 md:left-0 md:w-[55%] z-0">
+        <img alt="Pizzas artesanais recém-assadas" class="w-full h-full object-cover"
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuChTvznqDqOeLkip3YBo3NOtccb_LGTtFbQixjeo3vqyx54Bgb9OL4lcxV1b1hPp6n0OTR9POhqO4hFsETyCIgQv516jbk31XIamWa3m2prnGWUN8Xt9s7RjG0cSgdx-O25lgFWxQ1dOIONwwZ1mZ4Teik3SpmDsL4SbLPN6OF5Dc52eNEsRbDeL5eUuVP0KaHcyVElIYS8xEObCZDLRw0NGQwbpVUphZaiCXZtFPMP2XmMLI7qcsTPqyDM_2wl37eoaHeLOkeaa1WV" />
+    </div>
+    <div class="hidden md:block absolute inset-y-0 left-[45%] w-[15%] z-10 bg-tertiary-fixed-dim" style="clip-path: polygon(0 0, 100% 0, 50% 50%, 100% 100%, 0 100%);"></div>
+    <div class="hidden md:block absolute inset-y-0 left-[50%] w-[10%] z-20 bg-primary-container" style="clip-path: polygon(0 0, 100% 0, 0 100%);"></div>
+
+    <div class="relative z-30 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-center md:justify-end items-center h-full text-center md:text-right">
+        <div class="w-full md:w-1/2 md:pr-12 flex flex-col items-center md:items-end gap-4">
+            <h1 class="text-on-primary font-headline-xl text-headline-lg-mobile md:text-headline-xl uppercase drop-shadow-xl border-4 border-on-primary p-4 bg-primary/40 backdrop-blur-sm md:border-none md:p-0 md:bg-transparent md:backdrop-blur-none">
+                Tradição e Precisão em Cada Fatia
+            </h1>
+            <a asp-controller="Pizza" asp-action="Index"
+               class="bg-secondary text-on-secondary font-label-bold text-label-bold uppercase tracking-wide py-3 px-8 rounded-full shadow-lg hover:brightness-110 transition-all">
+                Ver Cardápio
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Destaques (Produtos cadastrados no banco de dados) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low relative" id="destaques">
+    <div class="max-w-container-max mx-auto relative z-10 flex flex-col items-center">
+        <h2 class="text-headline-lg font-headline-lg-mobile md:text-headline-lg text-center uppercase tracking-widest text-on-background mb-12 relative">
+            <span class="relative z-10">DESTAQUES DO CARDÁPIO</span>
+            <span class="absolute inset-x-0 bottom-0 h-4 bg-tertiary-fixed-dim/20 -z-0 blur-sm mx-auto w-64"></span>
+        </h2>
+
+        @if (Model.Count > 0)
+        {
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+                @foreach (var pizza in Model.Take(3))
+                {
+                    <article class="bg-surface rounded-2xl p-6 industrial-shadow border-2 border-outline-variant text-center transition-transform hover:-translate-y-2 duration-300 flex flex-col">
+                        <div class="flex justify-center mb-4">
+                            <span class="material-symbols-outlined text-tertiary-fixed-dim text-5xl">local_pizza</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md italic mb-2">@pizza.Nome</h3>
+                        <p class="text-sm text-on-surface-variant mb-4 flex-grow">@pizza.Descricao</p>
+                        <p class="font-headline-md text-headline-md text-primary">@pizza.Preco.ToString("C")</p>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-on-surface-variant text-center max-w-xl">
+                Nenhum produto cadastrado ainda. Acesse a área de
+                <a asp-controller="Pizza" asp-action="Cadastrar" class="text-secondary font-bold hover:underline">cadastro de produtos</a>
+                para começar a montar o cardápio.
+            </p>
+        }
+
+        <a asp-controller="Pizza" asp-action="Index"
+           class="mt-12 px-8 py-3 border-2 border-primary text-primary font-label-bold text-label-bold uppercase rounded-full hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2">
+            Ver Cardápio Completo
+            <span class="material-symbols-outlined">expand_more</span>
+        </a>
+    </div>
+</section>
+
+<!-- Localização -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="localizacao">
+    <h2 class="text-headline-lg font-headline-lg-mobile md:text-headline-lg text-center uppercase tracking-widest text-on-background mb-16 relative">
+        <span class="relative z-10">LOCALIZAÇÃO</span>
+        <span class="absolute inset-x-0 bottom-0 h-4 bg-tertiary-fixed-dim/20 -z-0 blur-sm mx-auto w-64"></span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="rounded-xl overflow-hidden industrial-shadow border-4 border-primary-container h-64 md:h-[350px] relative bg-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#e31818] text-6xl">location_on</span>
+        </div>
+        <div class="flex flex-col justify-center space-y-8 font-headline-md text-headline-md text-on-background text-center md:text-left">
+            <div>
+                <span class="italic underline decoration-tertiary-fixed-dim decoration-4 underline-offset-4 font-bold md:font-normal">Endereço:</span>
+                <span class="font-normal block mt-2">R. Niterói, 180 - Centro, São Caetano do Sul - SP</span>
+            </div>
+            <div>
+                <span class="italic underline decoration-tertiary-fixed-dim decoration-4 underline-offset-4 font-bold md:font-normal">Telefone:</span>
+                <span class="font-normal block mt-2">(11) 4225-2000</span>
+            </div>
+        </div>
+    </div>
+</section>

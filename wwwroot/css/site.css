@@ -1,0 +1,27 @@
+/* Pizzaria SENAI - estilos complementares ao Tailwind (carregado via CDN no _Layout) */
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+.material-symbols-outlined.fill {
+    font-variation-settings: 'FILL' 1;
+}
+
+.industrial-shadow {
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    background: linear-gradient(180deg, #fdfae7 0%, #f1eedb 100%);
+}
+
+/* Estado de foco padrão para inputs do site (usado nos formulários do CRUD) */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #0d2c2a;
+    box-shadow: 0 0 0 2px rgba(13, 44, 42, 0.1);
+}

@@ -1,0 +1,97 @@
+@model PizzariaSenaiMVC.Models.Pizza
+@{
+    ViewData["Title"] = "Editar Produto";
+}
+
+<div class="max-w-2xl mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+
+    <div class="mb-8">
+        <p class="font-label-bold text-label-bold text-secondary uppercase tracking-[0.2em] mb-2">Gestão de Cardápio</p>
+        <h1 class="font-headline-lg text-headline-lg text-primary mb-2">Editar Produto</h1>
+        <div class="h-1 w-24 bg-secondary"></div>
+    </div>
+
+    <div class="bg-surface-container-lowest premium-shadow border border-outline-variant p-8 md:p-10 rounded-xl">
+
+        <form asp-controller="Pizza" asp-action="Editar" asp-route-id="@Model.IdPizza" method="post" class="space-y-6">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="IdPizza" />
+            <div asp-validation-summary="ModelOnly" class="text-error text-sm mb-4"></div>
+
+            <!-- Nome (string) -->
+            <div class="space-y-2">
+                <label asp-for="Nome" class="font-label-bold text-label-bold text-primary block uppercase tracking-tight"></label>
+                <input asp-for="Nome"
+                       class="w-full px-4 py-3 bg-surface border border-outline-variant text-on-surface font-body-md form-focus transition-all rounded" />
+                <span asp-validation-for="Nome" class="text-error text-xs"></span>
+            </div>
+
+            <!-- Descrição (string) -->
+            <div class="space-y-2">
+                <label asp-for="Descricao" class="font-label-bold text-label-bold text-primary block uppercase tracking-tight"></label>
+                <textarea asp-for="Descricao" rows="3"
+                          class="w-full px-4 py-3 bg-surface border border-outline-variant text-on-surface font-body-md form-focus transition-all rounded resize-none"></textarea>
+                <span asp-validation-for="Descricao" class="text-error text-xs"></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Preço -->
+                <div class="space-y-2">
+                    <label asp-for="Preco" class="font-label-bold text-label-bold text-primary block uppercase tracking-tight"></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline font-bold">R$</span>
+                        <input asp-for="Preco" type="number" step="0.01" min="0"
+                               class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant text-on-surface font-body-md form-focus transition-all rounded" />
+                    </div>
+                    <span asp-validation-for="Preco" class="text-error text-xs"></span>
+                </div>
+
+                <!-- Tempo de preparo (int) -->
+                <div class="space-y-2">
+                    <label asp-for="TempoPreparoMinutos" class="font-label-bold text-label-bold text-primary block uppercase tracking-tight"></label>
+                    <div class="relative">
+                        <input asp-for="TempoPreparoMinutos" type="number" min="1" max="240"
+                               class="w-full pl-4 pr-16 py-3 bg-surface border border-outline-variant text-on-surface font-body-md form-focus transition-all rounded" />
+                        <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline text-sm">min</span>
+                    </div>
+                    <span asp-validation-for="TempoPreparoMinutos" class="text-error text-xs"></span>
+                </div>
+            </div>
+
+            <!-- Disponível (bool) -->
+            <div class="flex items-center gap-3 bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+                <input asp-for="Disponivel" type="checkbox"
+                       class="w-5 h-5 rounded border-outline-variant text-secondary focus:ring-secondary" />
+                <label asp-for="Disponivel" class="font-label-bold text-label-bold text-primary cursor-pointer select-none"></label>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 pt-4">
+                <button type="submit"
+                        class="flex-1 bg-secondary hover:bg-on-secondary-container text-on-primary font-headline-md py-4 rounded shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">save</span>
+                    <span class="font-bold tracking-tight uppercase">Salvar Alterações</span>
+                </button>
+                <a asp-controller="Pizza" asp-action="Index"
+                   class="flex-1 border-2 border-primary text-primary font-headline-md py-4 rounded transition-all flex items-center justify-center gap-2 hover:bg-primary hover:text-on-primary">
+                    <span class="font-bold tracking-tight uppercase">Cancelar</span>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-focus:focus {
+        outline: none;
+        border-color: #0d2c2a;
+        box-shadow: 0 0 0 2px rgba(13, 44, 42, 0.1);
+    }
+
+    .premium-shadow {
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

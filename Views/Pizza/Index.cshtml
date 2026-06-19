@@ -1,0 +1,116 @@
+@model List<PizzariaSenaiMVC.Models.Pizza>
+@{
+    ViewData["Title"] = "Produtos Cadastrados";
+}
+
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+
+    <!-- Cabeçalho da página -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+        <div>
+            <p class="font-label-bold text-label-bold text-secondary uppercase tracking-[0.2em] mb-2">Gestão de Cardápio</p>
+            <h1 class="font-headline-lg text-headline-lg text-primary mb-2">Produtos Cadastrados</h1>
+            <div class="h-1 w-24 bg-secondary"></div>
+        </div>
+        <a asp-controller="Pizza" asp-action="Cadastrar"
+           class="bg-secondary text-on-secondary py-3 px-6 rounded-lg font-label-bold text-label-bold hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-md">
+            <span class="material-symbols-outlined text-[20px]">add_circle</span>
+            Novo Produto
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <!-- Estado vazio: nenhum produto cadastrado ainda -->
+        <div class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-12 text-center">
+            <span class="material-symbols-outlined text-tertiary-fixed-dim text-6xl">local_pizza</span>
+            <p class="font-headline-md text-headline-md text-primary mt-4 mb-2">Nenhum produto cadastrado</p>
+            <p class="text-on-surface-variant mb-6">Comece cadastrando a primeira pizza do cardápio.</p>
+            <a asp-controller="Pizza" asp-action="Cadastrar"
+               class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:brightness-110 transition-all">
+                <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                Cadastrar Produto
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- Indicador de quantidade -->
+        <div class="bg-surface-container p-4 border-l-4 border-secondary rounded-r-lg shadow-sm inline-block mb-8">
+            <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">Total de Produtos</p>
+            <p class="font-headline-md text-headline-md text-primary">@Model.Count item(ns)</p>
+        </div>
+
+        <!-- Tabela responsiva de produtos -->
+        <div class="bg-surface-container-lowest order-card-shadow rounded-lg overflow-hidden border border-outline-variant/50">
+            <table class="w-full text-left">
+                <thead class="bg-primary text-on-primary">
+                    <tr>
+                        <th class="px-6 py-4 font-label-bold text-label-bold uppercase tracking-wide">Produto</th>
+                        <th class="px-6 py-4 font-label-bold text-label-bold uppercase tracking-wide hidden md:table-cell">Descrição</th>
+                        <th class="px-6 py-4 font-label-bold text-label-bold uppercase tracking-wide">Preço</th>
+                        <th class="px-6 py-4 font-label-bold text-label-bold uppercase tracking-wide hidden sm:table-cell">Preparo</th>
+                        <th class="px-6 py-4 font-label-bold text-label-bold uppercase tracking-wide">Situação</th>
+                        <th class="px-6 py-4 font-label-bold text-label-bold uppercase tracking-wide text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/30">
+                    @foreach (var pizza in Model)
+                    {
+                        <tr class="hover:bg-surface-container-low transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-tertiary-fixed-dim">local_pizza</span>
+                                    <span class="font-bold text-primary">@pizza.Nome</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 hidden md:table-cell text-on-surface-variant text-sm max-w-xs truncate">
+                                @pizza.Descricao
+                            </td>
+                            <td class="px-6 py-4 font-label-bold text-label-bold text-primary">
+                                @pizza.Preco.ToString("C")
+                            </td>
+                            <td class="px-6 py-4 hidden sm:table-cell text-on-surface-variant text-sm">
+                                @pizza.TempoPreparoMinutos min
+                            </td>
+                            <td class="px-6 py-4">
+                                @if (pizza.Disponivel)
+                                {
+                                    <span class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-xs font-label-bold">
+                                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                                        Disponível
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-3 py-1 rounded-full text-xs font-label-bold">
+                                        <span class="material-symbols-outlined text-sm">cancel</span>
+                                        Indisponível
+                                    </span>
+                                }
+                            </td>
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <a asp-controller="Pizza" asp-action="Editar" asp-route-id="@pizza.IdPizza"
+                                   class="text-secondary hover:underline font-label-bold text-label-bold inline-flex items-center gap-1 mr-4" title="Editar">
+                                    <span class="material-symbols-outlined text-base">edit</span>
+                                    <span class="hidden sm:inline">Editar</span>
+                                </a>
+                                <a asp-controller="Pizza" asp-action="Excluir" asp-route-id="@pizza.IdPizza"
+                                   class="text-error hover:underline font-label-bold text-label-bold inline-flex items-center gap-1" title="Excluir">
+                                    <span class="material-symbols-outlined text-base">delete</span>
+                                    <span class="hidden sm:inline">Excluir</span>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<style>
+    .order-card-shadow {
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    }
+</style>

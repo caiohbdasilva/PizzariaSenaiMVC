@@ -1,0 +1,82 @@
+@model PizzariaSenaiMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="flex-grow flex items-center justify-center py-margin-mobile md:py-margin-desktop bg-gradient-to-b from-surface to-surface-container">
+    <div class="w-full max-w-[450px] mx-margin-mobile">
+        <div class="bg-surface-container-lowest premium-shadow border border-outline-variant p-8 md:p-12 rounded-xl">
+            <div class="text-center mb-10">
+                <div class="inline-block px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-bold text-[10px] uppercase tracking-widest rounded mb-4 border border-on-tertiary-container/20">
+                    Acesso Restrito: Protocolo de Autenticação
+                </div>
+                <h1 class="font-headline-lg text-headline-lg text-primary mb-2">IDENTIFICAÇÃO</h1>
+                <p class="text-on-surface-variant font-body-md text-body-md">
+                    Insira suas credenciais para gerenciar o cardápio.
+                </p>
+            </div>
+
+            <form asp-controller="Conta" asp-action="Login" method="post" class="space-y-6">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-error text-sm"></div>
+
+                <div class="space-y-2">
+                    <label asp-for="Email" class="font-label-bold text-label-bold text-primary block uppercase tracking-tight"></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+                            <span class="material-symbols-outlined text-[20px]">mail</span>
+                        </span>
+                        <input asp-for="Email" placeholder="exemplo@senai.com.br"
+                               class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant text-on-surface font-body-md form-focus transition-all rounded-none" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-error text-xs"></span>
+                </div>
+
+                <div class="space-y-2">
+                    <label asp-for="Senha" class="font-label-bold text-label-bold text-primary block uppercase tracking-tight"></label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
+                            <span class="material-symbols-outlined text-[20px]">lock</span>
+                        </span>
+                        <input asp-for="Senha" placeholder="••••••••"
+                               class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant text-on-surface font-body-md form-focus transition-all rounded-none" />
+                    </div>
+                    <span asp-validation-for="Senha" class="text-error text-xs"></span>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-secondary hover:bg-on-secondary-container text-on-primary font-headline-md py-4 rounded-none shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+                    <span class="font-bold tracking-tight uppercase">Autenticar Sistema</span>
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">login</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-6 opacity-30 grayscale filter">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">verified</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest">ISO 9001 Cert</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">security</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest">SSL Encrypted</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-focus:focus {
+        outline: none;
+        border-color: #0d2c2a;
+        box-shadow: 0 0 0 2px rgba(13, 44, 42, 0.1);
+    }
+
+    .premium-shadow {
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

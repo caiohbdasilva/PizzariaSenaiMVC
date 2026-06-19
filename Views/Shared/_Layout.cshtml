@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>@ViewData["Title"] | Pizzaria SENAI</title>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght%40400;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL%40100..700,0..1&amp;display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#772f16",
+                        "surface-dim": "#dddbc8",
+                        "surface-container-high": "#ece9d6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#414847",
+                        "secondary": "#97472c",
+                        "surface-variant": "#e6e3d0",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f7f4e1",
+                        "tertiary": "#1c1100",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#466461",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "tertiary-fixed": "#ffdea9",
+                        "background": "#fdfae7",
+                        "primary": "#001615",
+                        "on-primary-fixed": "#00201e",
+                        "on-secondary-fixed-variant": "#783017",
+                        "primary-fixed": "#c9e9e5",
+                        "inverse-surface": "#313124",
+                        "inverse-primary": "#adcdc9",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdbd0",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c1c8c6",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#769491",
+                        "surface-container-highest": "#e6e3d0",
+                        "tertiary-fixed-dim": "#f5bd55",
+                        "surface-bright": "#fdfae7",
+                        "on-surface": "#1c1c11",
+                        "on-background": "#1c1c11",
+                        "surface-container": "#f1eedb",
+                        "inverse-on-surface": "#f4f1de",
+                        "tertiary-container": "#362400",
+                        "on-tertiary-container": "#b78621",
+                        "secondary-container": "#fe9978",
+                        "primary-container": "#0d2c2a",
+                        "on-primary-fixed-variant": "#2f4c4a",
+                        "primary-fixed-dim": "#adcdc9",
+                        "error-container": "#ffdad6",
+                        "surface": "#fdfae7",
+                        "outline": "#717877",
+                        "secondary-fixed-dim": "#ffb59d",
+                        "on-secondary-fixed": "#390b00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "container-max": "1200px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "section-gap": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "label-bold": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Mobile Menu Drawer -->
+    <div class="fixed inset-0 bg-primary/60 backdrop-blur-sm z-[60] hidden" id="mobile-overlay" onclick="toggleMenu()"></div>
+    <div class="fixed top-0 left-0 h-full w-[280px] bg-primary-container z-[70] shadow-2xl flex flex-col" id="mobile-menu" style="transform: translateX(-100%); transition: transform 0.3s ease-in-out;">
+        <div class="flex justify-between items-center p-6 border-b border-on-primary-container/10">
+            <span class="text-headline-md font-headline-md font-extrabold tracking-tighter text-tertiary-fixed-dim">MENU</span>
+            <button class="text-on-primary-container hover:opacity-70" onclick="toggleMenu()">
+                <span class="material-symbols-outlined text-3xl">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 gap-6 font-label-bold text-headline-md">
+            <a class="text-surface-container-low hover:text-tertiary-fixed-dim transition-colors" asp-controller="Home" asp-action="Index">Início</a>
+            <a class="text-surface-container-low hover:text-tertiary-fixed-dim transition-colors" asp-controller="Pizza" asp-action="Index">Produtos (Cardápio)</a>
+            <a class="text-surface-container-low hover:text-tertiary-fixed-dim transition-colors" asp-controller="Pizza" asp-action="Cadastrar">Cadastrar Produto</a>
+        </nav>
+        <div class="mt-auto p-6 border-t border-on-primary-container/10">
+            <div class="flex gap-4 items-center">
+                <span class="material-symbols-outlined text-tertiary-fixed-dim text-3xl">local_pizza</span>
+                <span class="text-on-primary-container font-extrabold tracking-tighter">PIZZARIA SENAI</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-primary dark:bg-primary-container top-0 shadow-md z-50 sticky">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-on-primary hover:opacity-80 transition-opacity flex items-center" onclick="toggleMenu()">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+                <a class="flex items-center gap-2 group hover:opacity-80 transition-opacity duration-100 scale-95 origin-left" asp-controller="Home" asp-action="Index">
+                    <span class="text-headline-md font-headline-md font-extrabold tracking-tighter text-secondary-container">PIZZARIA</span>
+                    <span class="material-symbols-outlined text-tertiary-fixed-dim text-3xl">local_pizza</span>
+                    <span class="text-headline-md font-headline-md font-extrabold tracking-tighter text-tertiary-fixed-dim">SENAI</span>
+                </a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 font-label-bold text-label-bold">
+                <a class="text-on-primary hover:text-secondary-fixed transition-colors" asp-controller="Home" asp-action="Index">Início</a>
+                <a class="text-on-primary hover:text-secondary-fixed transition-colors" asp-controller="Pizza" asp-action="Index">Produtos</a>
+                <a class="text-on-primary hover:text-secondary-fixed transition-colors" asp-controller="Pizza" asp-action="Cadastrar">Cadastrar Produto</a>
+            </nav>
+            <div class="flex items-center gap-4 text-on-primary">
+                @if (Context.Session.GetString("UsuarioLogadoNome") != null)
+                {
+                    <span class="hidden md:inline text-sm opacity-80">@Context.Session.GetString("UsuarioLogadoEmail")</span>
+                    <a asp-controller="Conta" asp-action="Logout" class="flex items-center gap-1 hover:opacity-80 transition-opacity p-2 rounded-full hover:bg-on-primary/10" title="Sair">
+                        <span class="material-symbols-outlined text-2xl">logout</span>
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Conta" asp-action="Login" class="flex items-center gap-1 hover:opacity-80 transition-opacity p-2 rounded-full hover:bg-on-primary/10" title="Entrar">
+                        <span class="material-symbols-outlined text-2xl">login</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal de cada página -->
+    <main class="flex-grow">
+        @if (TempData["MensagemSucesso"] != null)
+        {
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-6">
+                <div class="bg-primary-fixed text-on-primary-fixed border border-tertiary-container/20 rounded-lg px-4 py-3 flex items-center gap-2 font-label-bold text-label-bold">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    @TempData["MensagemSucesso"]
+                </div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary dark:bg-primary-container border-t border-outline-variant">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto gap-8">
+            <div class="flex flex-col md:flex-row gap-6 items-center text-on-primary">
+                <div class="flex gap-4">
+                    <a aria-label="Instagram" class="hover:text-secondary-container transition-colors p-2" href="#"><span class="material-symbols-outlined text-3xl">photo_camera</span></a>
+                    <a aria-label="Facebook" class="hover:text-secondary-container transition-colors p-2" href="#"><span class="material-symbols-outlined text-3xl">thumb_up</span></a>
+                </div>
+                <div class="flex gap-4 md:ml-8 items-center md:border-l border-on-primary/20 md:pl-8">
+                    <span class="font-headline-md text-on-primary italic font-bold">iFood</span>
+                    <span class="font-headline-md text-on-primary italic font-bold">keeta</span>
+                    <span class="font-headline-md text-on-primary italic font-bold">99Food</span>
+                </div>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-4">
+                <nav class="flex flex-col md:flex-row gap-4 md:gap-6 font-label-bold text-label-bold text-center">
+                    <a class="text-on-primary opacity-80 hover:opacity-100 transition-colors" href="#">Trabalhe conosco</a>
+                    <a class="text-on-primary opacity-80 hover:opacity-100 transition-colors" href="#">Contato</a>
+                </nav>
+                <p class="font-body-md text-sm text-on-primary opacity-60 text-center md:text-right mt-4 md:mt-0">©1926 - 2026 Pizzaria Senai</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-overlay');
+            const isOpen = menu.classList.contains('open');
+
+            if (isOpen) {
+                menu.classList.remove('open');
+                menu.style.transform = 'translateX(-100%)';
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            } else {
+                menu.classList.add('open');
+                menu.style.transform = 'translateX(0)';
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap text-center">
+    <span class="material-symbols-outlined text-error text-6xl">error</span>
+    <h1 class="font-headline-lg text-headline-lg text-primary mt-4 mb-2">Ocorreu um erro inesperado.</h1>
+    <p class="text-on-surface-variant font-body-md">Por favor, tente novamente mais tarde ou volte para a página inicial.</p>
+    <a asp-controller="Home" asp-action="Index" class="inline-block mt-6 bg-secondary text-on-secondary px-6 py-3 rounded font-label-bold text-label-bold hover:brightness-110 transition-all">
+        Voltar para o Início
+    </a>
+</div>

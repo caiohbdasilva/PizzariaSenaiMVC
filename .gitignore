@@ -1,0 +1,13 @@
+## Pastas geradas pela compilação do .NET
+bin/
+obj/
+
+## Arquivos de IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+## Outros
+*.swp
+.DS_Store
